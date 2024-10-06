@@ -33,9 +33,14 @@ This is the official API documentation for the project. You can view the interac
 #### 기본정보
 | HTTP Method | Endpoint           |
 |-------------|--------------------|
-| GET         | `/api/v1/auth/signup`           | 
+| POST         | `/api/v1/auth/signup`           | 
 
 Description Description
 
 #### 요청
+##### 헤더
+##### 본문
 #### 응답
+##### 본문
+#### 에러
+#### 예제
