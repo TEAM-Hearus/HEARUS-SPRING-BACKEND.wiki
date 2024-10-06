@@ -31,9 +31,11 @@ This is the official API documentation for the project. You can view the interac
 
 ### 1. 회원가입
 #### 기본정보
-| HTTP Method | Endpoint           | Description                     |
-|-------------|--------------------|---------------------------------|
-| GET         | `/api/v1/auth/signup`           | 모든 사용자 조회                |
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| GET         | `/api/v1/auth/signup`           | 
+
+Description Description
 
 #### 요청
 #### 응답
