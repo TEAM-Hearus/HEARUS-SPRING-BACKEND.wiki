@@ -36,25 +36,6 @@ Authorization: Bearer <token>
 ### Auth
 
 #### 회원가입
-- **Method**: `GET /users`
-- **Description**: 모든 사용자를 조회합니다.
-- **Request**:
-  - **Headers**: 필요 시 인증 또는 기타 헤더 정보.
-  - **Parameters**: 
-    - `query` 파라미터 (예: `?page=1&size=10`)
-- **Response**:
-  - **Status Code**: `200 OK`
-  - **Response Body**:
-    ```json
-    [
-      {
-        "id": 1,
-        "name": "John Doe",
-        "email": "john@example.com"
-      }
-    ]
-    ```
-- **Errors**:
-  - `400 Bad Request`: 파라미터 유효성 검사 실패 시.
-  - `401 Unauthorized`: 인증 실패 시.
-  - `404 Not Found`: 해당 리소스를 찾을 수 없을 때.
+##### 기본정보
+##### 요청
+##### 응답
