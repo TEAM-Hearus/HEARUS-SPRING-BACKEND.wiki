@@ -9,7 +9,7 @@ All API calls require a valid JWT Bearer token in the `Authorization` header.
 
 ```http
 Authorization: Bearer <token>
-
+```
 ## 3. Endpoints Overview (엔드포인트 개요)
 
 각 엔드포인트에 대한 간단한 리스트와 설명을 제공합니다.
