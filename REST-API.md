@@ -33,8 +33,9 @@ Authorization: Bearer <token>
 
 각 API 엔드포인트에 대한 상세 설명을 제공합니다. Swagger/OpenAPI 문서를 기반으로 작성하면 체계적으로 관리할 수 있습니다.
 
-### 예시 구조:
+### Auth
 
+#### 회원가입
 - **Method**: `GET /users`
 - **Description**: 모든 사용자를 조회합니다.
 - **Request**:
