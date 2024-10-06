@@ -1,10 +1,10 @@
 ## 1. Introduction
 This is the official API documentation for the project. You can view the interactive Swagger UI for all the endpoints and details on how to use the API.
 
-### 2. Base URL
+### Base URL
 - `https://www.hearus-spring-be.shop:8080`
 
-## Authentication
+## 2. Authentication
 All API calls require a valid JWT Bearer token in the `Authorization` header.
 
 ```http
