@@ -116,9 +116,9 @@ curl -X 'POST' \
 ##### 본문
 | 이름   | 타입             | 설명                | 필수  |
 |--------|------------------|---------------------|-------|
-| userEmail   | String         | 새 사용자 생성      | O      |
-| userPassword    | String    | 특정 사용자 조회    | O      |
-| userIsOAuth    | String    | 사용자 정보 수정    | X      |
+| userEmail   | String         | 로그인할 사용자 이메일 (이메일 형식)      | O      |
+| userPassword    | String    | 로그인할 사용자 비밀번호 (8자 이상)   | O      |
+| userIsOAuth    | String    | OAuth 사용 여부    | X      |
 
 #### - 응답
 ##### 본문
