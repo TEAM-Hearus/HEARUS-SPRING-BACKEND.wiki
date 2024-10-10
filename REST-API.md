@@ -133,8 +133,8 @@ curl -X 'POST' \
 | 이름 | 타입           | 설명                     | 필수         |
 |-------------|--------------------|---------------------------------|----------|
 | grantType         | String           | Http 상태 메시지인증 방식, 여기는 "Bearer"로 accessToken을 사용한 인증을 의미                | O         |
-| accessToken         | String           | 서버에 요청 시 사용하는 인증 토큰, 유효 기간이 있음                | O         |
-| refreshToken    | String   | accessToken 만료 시 새로 발급받기 위한 토큰, 더 긴 유효 기간을 가짐      | O            |
+| accessToken         | String           | 서버에 요청 시 사용하는 인증 토큰               | O         |
+| refreshToken    | String   | accessToken 만료 시 새로 발급받기 위한 토큰  | O            |
 
 #### - 예제
 ##### 요청
