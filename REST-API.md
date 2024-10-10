@@ -23,10 +23,7 @@ This is the official API documentation for the Hearus project. You can view the 
 - **404 Not Found**: 리소스 미발견.
 - **500 Internal Server Error**: 서버 오류.
 
-## 4. Detailed API Documentation
-
-각 API 엔드포인트에 대한 상세 설명을 제공합니다. Swagger/OpenAPI 문서를 기반으로 작성하면 체계적으로 관리할 수 있습니다.
-
+## 6. Basic Response
 ### 기본 응답 구조
 
 #### - 응답
@@ -36,16 +33,24 @@ This is the official API documentation for the Hearus project. You can view the 
 | status     | String    | HTTP 상태 메시지                | O            |
 | msg        | String    | 요청에 대한 상세 메시지          | O            |
 | success    | Boolean   | 요청의 성공 여부                 | O            |
+| obj    | Object   | 요청 데이터                 | O            |
 
 #### 응답 예시
 ```json
 {
   "status": "200 OK",
   "msg": "요청이 성공적으로 처리되었습니다.",
-  "success": true
+  "success": true,
+  "obj":{
+      "id": 1,
+      "name": "Sample Object 1"
+    }
 }
 ```
 
+## 5. Detailed API Documentation
+
+각 API 엔드포인트에 대한 상세 설명을 제공합니다. Swagger/OpenAPI 문서를 기반으로 작성하면 체계적으로 관리할 수 있습니다.
 
 ## Auth
 
