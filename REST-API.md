@@ -46,11 +46,10 @@ Description Description
 ##### 본문
 | 이름   | 타입             | 설명                | 필수  |
 |--------|------------------|---------------------|-------|
-| userName    | `/users`         | 모든 사용자 조회    |       |
-| userEmail   | `/users`         | 새 사용자 생성      |       |
-| userPassword    | `/users/{id}`    | 특정 사용자 조회    |       |
-| userRole    | `/users/{id}`    | 사용자 정보 수정    |       |
-| DELETE | `/users/{id}`    | 사용자 삭제         |       |
+| userName    | String         | 모든 사용자 조회    | O      |
+| userEmail   | String         | 새 사용자 생성      | O      |
+| userPassword    | String    | 특정 사용자 조회    | O      |
+| userIsOAuth    | String    | 사용자 정보 수정    | X      |
 
 
 #### 응답
