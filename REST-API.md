@@ -71,7 +71,7 @@ API 요청에 따른 기본적인 응답 구조는 다음과 같습니다.
 | userName    | String         | 모든 사용자 조회    | O      |
 | userEmail   | String         | 새 사용자 생성      | O      |
 | userPassword    | String    | 특정 사용자 조회    | O      |
-| userIsOAuth    | String    | 사용자 정보 수정    | X      |
+| userIsOAuth    | String    | 사용자 정보 수정    | X (defalut: false)      |
 
 #### - 응답
 ##### 본문
