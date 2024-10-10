@@ -68,10 +68,10 @@ API 요청에 따른 기본적인 응답 구조는 다음과 같습니다.
 ##### 본문
 | 이름   | 타입             | 설명                | 필수  |
 |--------|------------------|---------------------|-------|
-| userName    | String         | 모든 사용자 조회    | O      |
-| userEmail   | String         | 새 사용자 생성      | O      |
-| userPassword    | String    | 특정 사용자 조회    | O      |
-| userIsOAuth    | String    | 사용자 정보 수정    | X      |
+| userName    | String         | 회원가입할 사용자 이름    | O      |
+| userEmail   | String         | 회원가입할 사용자 이메일 (이메일 형식)      | O      |
+| userPassword    | String    | 회원가입할 사용자 비밀번호 (8자 이상)   | O      |
+| userIsOAuth    | String    | OAuth 사용 여부    | X      |
 
 #### - 응답
 ##### 본문
