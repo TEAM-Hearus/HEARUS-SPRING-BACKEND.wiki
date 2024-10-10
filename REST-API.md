@@ -24,7 +24,7 @@ This is the official API documentation for the Hearus project. You can view the 
 - **500 Internal Server Error**: 서버 오류.
 
 ## 4. Basic Response
-
+API 요청에 따른 기본적인 응답 구조는 다음과 같습니다.
 | 이름       | 타입      | 설명                            | 필수         |
 |------------|-----------|---------------------------------|--------------|
 | status     | String    | HTTP 상태 메시지                | O            |
