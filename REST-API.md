@@ -23,14 +23,14 @@ This is the official API documentation for the Hearus project. You can view the 
 - **404 Not Found**: 리소스 미발견.
 - **500 Internal Server Error**: 서버 오류.
 
-## 6. Basic Response
+## 4. Basic Response
 
 | 이름       | 타입      | 설명                            | 필수         |
 |------------|-----------|---------------------------------|--------------|
 | status     | String    | HTTP 상태 메시지                | O            |
 | msg        | String    | 요청에 대한 상세 메시지          | O            |
 | success    | Boolean   | 요청의 성공 여부                 | O            |
-| obj    | Object   | 요청에 대한 적절한 데이터를 가짐                 | O            |
+| obj    | Object   | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음                 | O            |
 
 ### 응답 예시
 ```json
@@ -42,6 +42,14 @@ This is the official API documentation for the Hearus project. You can view the 
       "id": 1,
       "name": "Sample Object 1"
     }
+}
+```
+```json
+{
+  "status": "200 OK",
+  "msg": "요청이 성공적으로 처리되었습니다.",
+  "success": true,
+  "obj": null
 }
 ```
 
