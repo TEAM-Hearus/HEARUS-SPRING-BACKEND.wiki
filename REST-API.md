@@ -44,6 +44,7 @@ This is the official API documentation for the Hearus project. You can view the 
   "msg": "요청이 성공적으로 처리되었습니다.",
   "success": true
 }
+```
 
 
 ## Auth
