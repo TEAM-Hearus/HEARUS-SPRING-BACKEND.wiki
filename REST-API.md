@@ -30,14 +30,14 @@ This is the official API documentation for the project. You can view the interac
 ## Auth
 
 ### 1. 회원가입
-#### 기본정보
+#### - 기본정보
 | HTTP Method | Endpoint           |
 |-------------|--------------------|
 | POST         | `/api/v1/auth/signup`           | 
 
 Description Description
 
-#### 요청
+#### - 요청
 ##### 헤더
 | 이름 | 설명           | 필수                     |
 |-------------|--------------------|---------------------------------|
@@ -52,7 +52,7 @@ Description Description
 | userIsOAuth    | String    | 사용자 정보 수정    | X      |
 
 
-#### 응답
+#### - 응답
 ##### 본문
 | 이름 | 타입           | 설명                     | 필수         |
 |-------------|--------------------|---------------------------------|----------|
