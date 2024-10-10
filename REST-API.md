@@ -86,19 +86,23 @@ API 요청에 따른 기본적인 응답 구조는 다음과 같습니다.
 #### - 예제
 ##### 요청: 친구 3명의 정보만 요청
 ```bash
-curl -v -G GET "https://kapi.kakao.com/v1/api/talk/friends" \
-    -H "Authorization: Bearer ${ACCESS_TOKEN}" \
-    -d "limit=3"
+curl -X 'POST' \
+  'http://localhost:8080/api/v1/auth/signup' \
+  -H 'accept: application/hal+json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "userEmail": "kan020223@naver.com",
+  "userPassword": "sky2002369@",
+  "userIsOAuth": false,
+  "userName": "강찬욱"
+}'
 ```
 ##### 응답
 ```json
 {
-  "status": "200 OK",
-  "msg": "요청이 성공적으로 처리되었습니다.",
-  "success": true,
-  "obj":{
-      "id": 1,
-      "name": "Sample Object 1"
-    }
+  "status": "CREATED",
+  "msg": "Signup Success",
+  "object": null,
+  "success": true
 }
 ```
