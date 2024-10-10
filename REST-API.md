@@ -46,9 +46,9 @@ This is the official API documentation for the Hearus project. You can view the 
 ```
 ```json
 {
-  "status": "200 OK",
-  "msg": "요청이 성공적으로 처리되었습니다.",
-  "success": true,
+  "status": "404 NOT FOUND",
+  "msg": "요청에 대한 자원이 없습니다.",
+  "success": false,
   "obj": null
 }
 ```
