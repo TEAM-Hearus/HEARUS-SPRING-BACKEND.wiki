@@ -37,19 +37,19 @@ API 요청에 따른 기본적인 응답 구조는 다음과 같습니다.
 {
   "status": "200 OK",
   "msg": "요청이 성공적으로 처리되었습니다.",
-  "success": true,
   "obj":{
       "id": 1,
       "name": "Sample Object 1"
-    }
+   },
+  "success": true
 }
 ```
 ```json
 {
   "status": "404 NOT FOUND",
   "msg": "요청에 대한 자원이 없습니다.",
-  "success": false,
-  "obj": null
+  "obj": null,
+  "success": false
 }
 ```
 
@@ -126,8 +126,8 @@ curl -X 'POST' \
 |-------------|--------------------|---------------------------------|----------|
 | status         | String           | Http 상태 메시지                | O         |
 | msg         | String           | 요청 특이사항에 대한 메시지                | O         |
-| success         | Boolean           | 요청 성공 여부                | O         |
 | obj    | Object   | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음      | O            |
+| success         | Boolean           | 요청 성공 여부                | O         |
 
 
 #### - 예제
