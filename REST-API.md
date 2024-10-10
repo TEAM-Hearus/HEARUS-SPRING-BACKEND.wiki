@@ -33,7 +33,7 @@ This is the official API documentation for the Hearus project. You can view the 
 | status     | String    | HTTP 상태 메시지                | O            |
 | msg        | String    | 요청에 대한 상세 메시지          | O            |
 | success    | Boolean   | 요청의 성공 여부                 | O            |
-| obj    | Object   | 요청 데이터                 | O            |
+| obj    | Object   | 요청에 대한 적절한 데이터를 가짐                 | O            |
 
 #### 응답 예시
 ```json
