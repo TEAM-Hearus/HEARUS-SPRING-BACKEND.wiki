@@ -71,7 +71,7 @@ API 요청에 따른 기본적인 응답 구조는 다음과 같습니다.
 | userName    | String         | 모든 사용자 조회    | O      |
 | userEmail   | String         | 새 사용자 생성      | O      |
 | userPassword    | String    | 특정 사용자 조회    | O      |
-| userIsOAuth    | String    | 사용자 정보 수정    | X (defalut: false)      |
+| userIsOAuth    | String    | 사용자 정보 수정    | X      |
 
 #### - 응답
 ##### 본문
@@ -84,7 +84,7 @@ API 요청에 따른 기본적인 응답 구조는 다음과 같습니다.
 
 
 #### - 예제
-##### 요청: 친구 3명의 정보만 요청
+##### 요청
 ```bash
 curl -X 'POST' \
   'http://localhost:8080/api/v1/auth/signup' \
@@ -92,7 +92,7 @@ curl -X 'POST' \
   -H 'Content-Type: application/json' \
   -d '{
   "userEmail": "kan020223@naver.com",
-  "userPassword": "sky2002369@",
+  "userPassword": "testtest123@",
   "userIsOAuth": false,
   "userName": "강찬욱"
 }'
@@ -103,6 +103,55 @@ curl -X 'POST' \
   "status": "CREATED",
   "msg": "Signup Success",
   "object": null,
+  "success": true
+}
+```
+### 2. 로그인
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| POST         | `/api/v1/auth/login`           | 
+
+#### - 요청
+##### 본문
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| userEmail   | String         | 새 사용자 생성      | O      |
+| userPassword    | String    | 특정 사용자 조회    | O      |
+| userIsOAuth    | String    | 사용자 정보 수정    | X      |
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| success         | Boolean           | 요청 성공 여부                | O         |
+| obj    | Object   | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음      | O            |
+
+
+#### - 예제
+##### 요청
+```bash
+curl -X 'POST' \
+  'http://localhost:8080/api/v1/auth/login' \
+  -H 'accept: application/hal+json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "userEmail": "kan020223@naver.com",
+  "userPassword": "testtest123@"
+}'
+```
+##### 응답
+```json
+{
+  "status": "OK",
+  "msg": "Login Success",
+  "object": {
+    "grantType": "Bearer",
+    "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxNjRiNTkwNy01ZTU2LTQyODMtYTdlYS00NWY3MzBlMTkzZDciLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTQzNDU2Nn0.Hh1y8nV3MnoQObaTaEWDTNZ26ub3qKgWD6KUWb9ij7g",
+    "refreshToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3Mjg2NTY5NjZ9.NIlH7ua6lsZN5ku88QzNJPiU2ny9xmpSlo4PtIgdAbI"
+  },
   "success": true
 }
 ```
