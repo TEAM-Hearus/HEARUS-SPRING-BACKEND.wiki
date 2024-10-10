@@ -24,10 +24,7 @@ This is the official API documentation for the Hearus project. You can view the 
 - **500 Internal Server Error**: 서버 오류.
 
 ## 6. Basic Response
-### 기본 응답 구조
 
-#### - 응답
-##### 본문
 | 이름       | 타입      | 설명                            | 필수         |
 |------------|-----------|---------------------------------|--------------|
 | status     | String    | HTTP 상태 메시지                | O            |
@@ -35,7 +32,7 @@ This is the official API documentation for the Hearus project. You can view the 
 | success    | Boolean   | 요청의 성공 여부                 | O            |
 | obj    | Object   | 요청에 대한 적절한 데이터를 가짐                 | O            |
 
-#### 응답 예시
+### 응답 예시
 ```json
 {
   "status": "200 OK",
