@@ -58,14 +58,11 @@ API 요청에 따른 기본적인 응답 구조는 다음과 같습니다.
 각 API 엔드포인트에 대한 상세 설명을 제공합니다. Swagger/OpenAPI 문서를 기반으로 작성하면 체계적으로 관리할 수 있습니다.
 
 ## Auth
-
 ### 1. 회원가입
 #### - 기본정보
 | HTTP Method | Endpoint           |
 |-------------|--------------------|
 | POST         | `/api/v1/auth/signup`           | 
-
-Description Description
 
 #### - 요청
 ##### 본문
@@ -75,7 +72,6 @@ Description Description
 | userEmail   | String         | 새 사용자 생성      | O      |
 | userPassword    | String    | 특정 사용자 조회    | O      |
 | userIsOAuth    | String    | 사용자 정보 수정    | X      |
-
 
 #### - 응답
 ##### 본문
@@ -87,15 +83,14 @@ Description Description
 | obj    | Object   | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음      | O            |
 
 
-#### 예제
-
+#### - 예제
 ##### 요청: 친구 3명의 정보만 요청
 ```bash
 curl -v -G GET "https://kapi.kakao.com/v1/api/talk/friends" \
     -H "Authorization: Bearer ${ACCESS_TOKEN}" \
     -d "limit=3"
 ```
-#### 응답
+##### 응답
 ```json
 {
   "status": "200 OK",
