@@ -25,7 +25,6 @@ This is the official API documentation for the Hearus project. You can view the 
 
 ## 4. Basic Response
 API 요청에 따른 기본적인 응답 구조는 다음과 같습니다.
-본 문서 5번의 요청 본문에서는 obj 내의 데이터만을 기재합니다.
 | 이름       | 타입      | 설명                            | 필수         |
 |------------|-----------|---------------------------------|--------------|
 | status     | String    | HTTP 상태 메시지                | O            |
@@ -87,11 +86,12 @@ Description Description
 ##### 본문
 | 이름 | 타입           | 설명                     | 필수         |
 |-------------|--------------------|---------------------------------|----------|
-| status         | String           | Http 상태 메시지                |          |
-| msg         | String           | 요청 특이사항에 대한 메시지                |          |
-| success         | Boolean           | 요청 성공 여부                |          |
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| success         | Boolean           | 요청 성공 여부                | O         |
+| obj    | Object   | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음      | O            |
 
-#### 에러
+#### - 에러
 | 상태코드 | 설명           | ??                     |
 |-------------|--------------------|---------------------------------|
 | 400 (Bad Request)         | `/users`           | 모든 사용자 조회                |
