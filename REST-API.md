@@ -1,5 +1,5 @@
 ## 1. Introduction
-This is the official API documentation for the project. You can view the interactive Swagger UI for all the endpoints and details on how to use the API.
+This is the official API documentation for the Hearus project. You can view the endpoints and details on how to use the API.
 
 ### Base URL
 `https://www.hearus-spring-be.shop:8080`
