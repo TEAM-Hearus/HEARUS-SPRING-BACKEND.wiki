@@ -743,6 +743,8 @@ curl -X 'GET' \
   ],
   "success": true
 }
+```
+
 ### 9. 스크립트 업데이트
 #### - 기본정보
 | HTTP Method | Endpoint           |
