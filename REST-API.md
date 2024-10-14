@@ -290,7 +290,7 @@ curl -X 'POST' \
 #### - 기본정보
 | HTTP Method | Endpoint           |
 |-------------|--------------------|
-| POST         | `/api/v1/lecture/deleteLecture`           | 
+| DELETE         | `/api/v1/lecture/deleteLecture`           | 
 
 #### - 요청
 ##### 헤더
@@ -338,7 +338,7 @@ curl -X 'DELETE' \
 #### - 기본정보
 | HTTP Method | Endpoint           |
 |-------------|--------------------|
-| POST         | `/api/v1/lecture/deleteProblem`           | 
+| DELETE         | `/api/v1/lecture/deleteProblem`           | 
 
 #### - 요청
 ##### 헤더
@@ -358,7 +358,7 @@ curl -X 'DELETE' \
 |-------------|--------------------|---------------------------------|----------|
 | status         | String           | Http 상태 메시지                | O         |
 | msg         | String           | 요청 특이사항에 대한 메시지                | O         |
-| obj    | Problem[] | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음. 삭제 후 남은 Problem들을 가짐.                 | O    |
+| obj    | Problem[] | 삭제 후 남은 Problem들을 가짐.           | O    |
 | success         | Boolean           | 요청 성공 여부                | O         |
 ##### Problem
 | 이름 | 타입           | 설명                     | 필수         |
