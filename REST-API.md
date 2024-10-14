@@ -286,3 +286,129 @@ curl -X 'POST' \
   "success": true
 }
 ``` 
+### 3. 강의 삭제
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| POST         | `/api/v1/lecture/deleteLecture`           | 
+
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+##### 본문
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| lectureId | String         | 삭제할 강의의 ID    | O      |
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Object  | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음                 | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+
+#### - 예제
+##### 요청
+```bash
+curl -X 'DELETE' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/lecture/deleteLecture' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTc3NTg1Nn0.GpyInbVf4nmIzm45mspSv6bsN1hw8Cl0Zut3nOEi-0k' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "lectureId": "66aa36b14771e246390c5b95"
+}'
+```
+##### 응답
+```json
+{
+  "status": "OK",
+  "msg": "Lecture Deleted successfully",
+  "object": null,
+  "success": true
+}
+``` 
+
+### 4. 문제 삭제
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| POST         | `/api/v1/lecture/deleteProblem`           | 
+
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+##### 본문
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| lectureId | String         | 삭제할 문제가 포함된 강의의 ID    | O      |
+| problemId| String         | 삭제할 문제의 ID    | O      |
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Problem[] | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음. 삭제 후 남은 Problem들을 가짐.                 | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+##### Problem
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| id         | String           | 추가된 문제의 ID                | O         |
+| type         | String           | 추가된 문제의 타입      | O         |
+| direction    | String  | 추가된 문제의 내용          | O    |
+| option         | String           | 추가된 문제의 옵션                | O        |
+| answer         | String           | 추가된 문제의 정답                | O         |
+#### - 예제
+##### 요청
+```bash
+curl -X 'DELETE' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/lecture/deleteProblem' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTc3NTg1Nn0.GpyInbVf4nmIzm45mspSv6bsN1hw8Cl0Zut3nOEi-0k' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "lectureId": "6694b81c95105f1845ebf05a",
+  "problemId": "678c9ead-60ac-479d-a933-096671f684ff"
+}'
+```
+##### 응답
+```json
+{
+  "status": "OK",
+  "msg": "Lecture Updated",
+  "object": [
+    {
+      "id": "e83564dd-3e3d-490b-a6fc-af90682d4775",
+      "type": "OXChoice",
+      "direction": "기회비용은 선택에 따른 명시적 비용만을 고려한다.",
+      "options": null,
+      "answer": "X"
+    },
+    {
+      "id": "74dcb2b4-7d9d-452c-8ac9-64f3fc8b1a28",
+      "type": "OXChoice",
+      "direction": "기회비용은 선택에 따른 명시적 비용만을 고려한다.",
+      "options": [],
+      "answer": "X"
+    },
+    {
+      "id": "3c1ff98e-4f4c-4877-8a41-d1e4807ecaf1",
+      "type": "OXChoice",
+      "direction": "기회비용은 선택에 따른 명시적 비용만을 고려한다.",
+      "options": [],
+      "answer": "X"
+    }
+  ],
+  "success": true
+}
+``` 
