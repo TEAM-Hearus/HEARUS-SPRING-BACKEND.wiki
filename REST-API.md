@@ -743,3 +743,84 @@ curl -X 'GET' \
   ],
   "success": true
 }
+### 9. 스크립트 업데이트
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| PUT        | `/api/v1/lecture/putScript`           | 
+
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+##### 본문
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| lectureId | String         | 스크립트를 변경할 강의 ID    | O      |
+| script | String         | 추가할 스크립트    | O      |
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Lecture | 강의 정보를 가짐. Null 일 수 있음                | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+
+##### Lecture
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| id | String    | 강의 ID   | O     |
+| name | String         | 강의 이름    | O      |
+| processedScript    | String[]    | 녹음된 강의 스크립트   | O      |
+| scheduleElementId   | String         |  연관된 ScheduleElement의 ID     | O      |
+| lectureDate | Date    | 강의 날짜    | O      |
+| createdAt | Date    | 생성된 날짜    | O      |
+| problems | Problem[]    | 강의와 관련된 문제들. Null 일 수 있음.    | O      |
+
+#### - 예제
+##### 요청
+```bash
+curl -X 'PUT' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/lecture/putScript' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTc3NTg1Nn0.GpyInbVf4nmIzm45mspSv6bsN1hw8Cl0Zut3nOEi-0k' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "lectureId": "670528813c434b411544212c",
+  "script": "추가된 스크립트1"
+ 
+}'
+```
+##### 응답
+```json
+{
+  "status": "OK",
+  "msg": "Lecture ProcessedScript Added",
+  "object": {
+    "id": "670528813c434b411544212c",
+    "name": "새로운 녹음-241008",
+    "processedScript": [
+      "**안녕하세요!** 반가워요. **로라고십입니다**, 다시 봐라, 주시스하고 싶다고요.",
+      "",
+      "**지금 기다리는 것은 하나만입니다. 근데 왜 안 오실까요?**",
+      "**어야 합니다. 궁금한 길이예요?**",
+      "**하지만** 많이 발음하고 있습니다.",
+      "**문장1**, **문장2**, ...",
+      "**문단1**, **문단2**, ...",
+      "**마지막 문단**",
+      "**안녕하세요!** 반가워요. **로라고십입니다**, 다시 봐라, 주시스하고 싶다고요.",
+      "추가된 스크립트1"
+    ],
+    "scheduleElementId": null,
+    "lectureDate": "2024-10-08T21:41:37.000+00:00",
+    "createdAt": "2024-10-08T12:41:37.275+00:00",
+    "problems": []
+  },
+  "success": true
+}
+``` 
+
