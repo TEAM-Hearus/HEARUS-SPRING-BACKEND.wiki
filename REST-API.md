@@ -783,6 +783,15 @@ curl -X 'GET' \
 | createdAt | Date    | 생성된 날짜    | O      |
 | problems | Problem[]    | 강의와 관련된 문제들. Null 일 수 있음.    | O      |
 
+##### Problem
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| id | String         | 문제 ID      | O      |
+| type | String         | 문제의 유형    | O      |
+| direction | String         | 문제 내용      | O      |
+| answer | String         | 문제의 답      | O      |
+| options | String[]         | 문제의 선지    | O      |
+
 #### - 예제
 ##### 요청
 ```bash
