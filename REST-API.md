@@ -388,13 +388,6 @@ curl -X 'DELETE' \
   "msg": "Lecture Updated",
   "object": [
     {
-      "id": "e83564dd-3e3d-490b-a6fc-af90682d4775",
-      "type": "OXChoice",
-      "direction": "기회비용은 선택에 따른 명시적 비용만을 고려한다.",
-      "options": null,
-      "answer": "X"
-    },
-    {
       "id": "74dcb2b4-7d9d-452c-8ac9-64f3fc8b1a28",
       "type": "OXChoice",
       "direction": "기회비용은 선택에 따른 명시적 비용만을 고려한다.",
