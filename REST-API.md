@@ -405,3 +405,198 @@ curl -X 'DELETE' \
   "success": true
 }
 ``` 
+### 5. 모든 강의 조회
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| GET         | `/api/v1/lecture/getAllLecture`           | 
+
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Lecture[] | 강의 정보를 가짐. 빈 리스트일 수 있음                | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+
+##### Lecture
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| id | String    | 회원가입할 사용자 비밀번호 (8자 이상)   | O     |
+| name | String         | 회원가입할 사용자 이름    | O      |
+| processedScript    | String[]    | 녹음된 강의 스크립트   | O      |
+| scheduleElementId   | String         |  연관된 ScheduleElement의 ID     | O      |
+| lectureDate | Date    | 강의 날짜    | O      |
+| createdAt | Date    | 생성된 날짜    | O      |
+| problems | Problem[]    | 강의와 관련된 문제들. Null 일 수 있음.    | O      |
+##### Problem
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| id | String         | 문제 ID      | O      |
+| type | String         | 문제의 유형    | O      |
+| direction | String         | 문제 내용      | O      |
+| answer | String         | 문제의 답      | O      |
+| options | String[]         | 문제의 선지    | O      |
+
+#### - 예제
+##### 요청
+```bash
+curl -X 'GET' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/lecture/getAllLecture' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTc3NTg1Nn0.GpyInbVf4nmIzm45mspSv6bsN1hw8Cl0Zut3nOEi-0k'
+```
+##### 응답
+```json
+{
+  "status": "OK",
+  "msg": "LectureLists",
+  "object": [
+    {
+      "id": "6694b81c95105f1845ebf05a",
+      "name": "경제학원론-240911",
+      "processedScript": [
+        "안녕하세요. 오늘은 **수요와 공급**이라는 경제학의 가장 기본적인 개념에 대해 자세히 알아보겠습니다.먼저 **수요**에 대해 이야기해 볼까요? 수요란 **소비자**들이 어떤 상품"
+      ],
+      "scheduleElementId": "14",
+      "lectureDate": "2024-09-11T09:00:00.000+00:00",
+      "createdAt": "2024-09-11T05:48:12.451+00:00",
+      "problems": null
+    },
+    {
+      "id": "6694b82695105f1845ebf05b",
+      "name": "경제학원론-240904",
+      "processedScript": [
+        "안녕하세요. 오늘부터 경제학원론 수업을 시작하겠습니다. 첫 시간에는 **경제학의 기본 개념**과 **경제학을 공부하는 이유**에 대해 알아보겠습니다.먼저, **경제학**이란 무엇일"
+      ],
+      "scheduleElementId": "14",
+      "lectureDate": "2024-09-04T13:30:00.000+00:00",
+      "createdAt": "2024-09-04T05:48:22.313+00:00",
+      "problems": null
+    },
+    {
+      "id": "6694b82e95105f1845ebf05c",
+      "name": "컴퓨팅적사고-240903",
+      "processedScript": [
+        "안녕하세요. 오늘부터 **파이썬을 활용한 컴퓨팅적 사고** 수업을 시작하겠습니다. 첫 시간에는 **컴퓨팅적 사고**의 개념과 **파이썬 프로그래밍**의 기초에 대해 알아보겠습니다."
+      ],
+      "scheduleElementId": "12",
+      "lectureDate": "2024-09-03T10:30:00.000+00:00",
+      "createdAt": "2024-07-15T05:48:30.618+00:00",
+      "problems": null
+    },
+    {
+      "id": "6694b83495105f1845ebf05d",
+      "name": "동아리 회의-240902",
+      "processedScript": [
+        "안녕하세요, 여러분. 오늘은 경제학과 논문 동아리의 첫 번째 모임입니다. 이 시간에는 우리 동아리의 **목적**과 **활동 계획**, 그리고 **논문 작성의 기초**에 대해 이야기"
+      ],
+      "scheduleElementId": null,
+      "lectureDate": "2024-09-02T14:00:00.000+00:00",
+      "createdAt": "2024-07-15T05:48:36.706+00:00",
+      "problems": null
+    }
+  ],
+  "success": true
+}
+``` 
+
+### 6. 강의 조회
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| GET         | `/api/v1/lecture/getLecture`           | 
+
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+##### 본문
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| lectureId | String         |  조회할  강의의 ID    | O      |
+
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Lecture | 강의 정보를 가짐. 빈 리스트일 수 있음                | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+
+##### Lecture
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| id | String    | 강의 ID   | O     |
+| name | String         | 강의 이름    | O      |
+| processedScript    | String[]    | 녹음된 강의 스크립트   | O      |
+| scheduleElementId   | String         |  연관된 ScheduleElement의 ID     | O      |
+| lectureDate | Date    | 강의 날짜    | O      |
+| createdAt | Date    | 생성된 날짜    | O      |
+| problems | Problem[]    | 강의와 관련된 문제들. Null 일 수 있음.    | O      |
+
+##### Problem
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| id | String         | 문제 ID      | O      |
+| type | String         | 문제의 유형    | O      |
+| direction | String         | 문제 내용      | O      |
+| answer | String         | 문제의 답      | O      |
+| options | String[]         | 문제의 선지    | O      |
+
+#### - 예제
+##### 요청
+```bash
+curl -X 'GET' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/lecture/getLecture?lectureId=6694b81c95105f1845ebf05a' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTc3NTg1Nn0.GpyInbVf4nmIzm45mspSv6bsN1hw8Cl0Zut3nOEi-0k'
+```
+##### 응답
+```json
+{
+  "status": "OK",
+  "msg": "LectureModel",
+  "object": {
+    "id": "6694b81c95105f1845ebf05a",
+    "name": "경제학원론-240911",
+    "processedScript": [
+      "안녕하세요. 오늘은 **수요와 공급**이라는 경제학의 가장 기본적인 개념에 대해 자세히 알아보겠습니다.",
+      "먼저 **수요**에 대해 이야기해 볼까요? 수요란 **소비자**들이 어떤 상품이나 서비스를 **구매하려는 욕구**를 말합니다. 수요는 **가격**과 **밀접한 관련**이 있어요. 보통 가격이 올라가면 수요가 줄어들고, 가격이 내려가면 수요가 늘어납니다. 이를 **수요의 법칙**이라고 해요.",
+      "수요에 영향을 미치는 요인들은 여러 가지가 있습니다. **소득**, **취향**, **다른 상품의 가격**, **미래에 대한 예상** 등이 대표적이에요. 예를 들어, 소비자의 소득이 늘어나면 대부분의 상품에 대한 수요가 증가합니다.",
+      "이제 **공급**에 대해 알아볼까요? 공급은 **생산자**들이 어떤 상품이나 서비스를 **판매하려는 의지**를 말합니다. 공급 역시 가격과 밀접한 관련이 있어요. 보통 가격이 올라가면 공급이 늘어나고, 가격이 내려가면 공급이 줄어듭니다. 이를 **공급의 법칙**이라고 합니다.",
+      "공급에 영향을 미치는 요인으로는 **생산 비용**, **기술**, **정부 정책**, **미래에 대한 예상** 등이 있습니다. 예를 들어, 새로운 기술이 개발되어 생산 비용이 줄어들면 공급이 증가하게 됩니다.",
+      "**수요와 공급**이 만나는 지점에서 **시장 균형**이 형성됩니다. 이때의 가격을 **균형 가격**, 거래량을 **균형 거래량**이라고 해요. 시장 균형에서는 **초과 수요**나 **초과 공급**이 없는 상태입니다.",
+      "하지만 현실에서는 항상 균형 상태에 있지는 않습니다. 가격이 균형 가격보다 높으면 **초과 공급**이 발생하고, 낮으면 **초과 수요**가 발생해요. 이런 불균형 상태에서 시장은 다시 균형을 찾아가는 **조정 과정**을 거치게 됩니다.",
+      "**탄력성**이라는 개념도 중요해요. 탄력성은 한 변수의 변화에 대해 다른 변수가 얼마나 민감하게 반응하는지를 나타냅니다. **수요의 가격 탄력성**은 가격 변화에 따라 수요량이 얼마나 변하는지를 측정합니다. 필수품은 보통 비탄력적이고, 사치품은 탄력적인 경향이 있어요.",
+      "**소비자 잉여**와 **생산자 잉여**라는 개념도 알아둘 필요가 있습니다. 소비자 잉여는 소비자가 실제로 지불한 가격과 지불할 용의가 있었던 최대 가격의 차이예요. 생산자 잉여는 생산자가 받은 가격과 최소한 받고자 했던 가격의 차이를 말합니다.",
+      "마지막으로, 시장에 대한 **정부의 개입**에 대해 이야기해 볼까요? 정부는 때때로 **최저 가격제**나 **최고 가격제**를 통해 시장에 개입합니다. 이는 **시장의 비효율성**을 해결하거나 **사회적 형평성**을 높이기 위한 목적으로 시행되지만, 때로는 **의도하지 않은 결과**를 낳기도 합니다.",
+      "이상으로 수요와 공급에 대한 기본적인 개념들을 살펴보았습니다. 다음 시간에는 이러한 개념들이 실제 경제 현상에 어떻게 적용되는지 구체적인 사례를 통해 알아보도록 하겠습니다. 질문 있으신가요?"
+    ],
+    "scheduleElementId": "경제학원론",
+    "lectureDate": "2024-09-11T09:00:00.000+00:00",
+    "createdAt": "2024-09-11T05:48:12.451+00:00",
+    "problems": [
+      {
+        "id": "e83564dd-3e3d-490b-a6fc-af90682d4775",
+        "type": "OXChoice",
+        "direction": "기회비용은 선택에 따른 명시적 비용만을 고려한다.",
+        "options": null,
+        "answer": "X"
+      }
+    ]
+  },
+  "success": true
+}
+``` 
