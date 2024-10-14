@@ -363,11 +363,11 @@ curl -X 'DELETE' \
 ##### Problem
 | 이름 | 타입           | 설명                     | 필수         |
 |-------------|--------------------|---------------------------------|----------|
-| id         | String           | 삭제된 문제의 ID                | O         |
-| type         | String           | 삭제된 문제의 타입      | O         |
-| direction    | String  | 추가된 문제의 내용          | O    |
-| option         | String           | 삭제된 문제의 옵션                | O        |
-| answer         | String           | 삭제된 문제의 정답                | O         |
+| id         | String           | 문제의 ID                | O         |
+| type         | String           | 문제의 타입      | O         |
+| direction    | String  | 문제의 내용          | O    |
+| option         | String           | 문제의 옵션                | O        |
+| answer         | String           | 문제의 정답                | O         |
 #### - 예제
 ##### 요청
 ```bash
