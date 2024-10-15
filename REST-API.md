@@ -1187,7 +1187,7 @@ curl -X 'GET' \
 #### - 기본정보
 | HTTP Method | Endpoint           |
 |-------------|--------------------|
-| POST         | `/api/v1/schedule/deleteSchedule`           | 
+| DELETE         | `/api/v1/schedule/deleteSchedule`           | 
 
 #### - 요청
 ##### 헤더
