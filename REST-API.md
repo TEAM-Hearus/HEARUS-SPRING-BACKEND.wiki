@@ -996,5 +996,238 @@ curl -X 'PUT' \
   "success": true
 }
 ``` 
+##  Schedule API - Schedule
+### 1. 시간표 생성
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| POST         | `/api/v1/schedule/addSchedule`           | 
 
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+##### 본문
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| name | String         | 생성할 시간표 이름    | O      |
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Object | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음           | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+
+#### - 예제
+##### 요청
+```bash
+curl -X 'POST' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/schedule/addSchedule' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTg3NzEzM30.7mekmYlkvjQmd6mxh7YnnsbXfDdcYwU4Fr-laMLdy3I' \
+  -H 'Content-Type: application/json' \
+  -d '{
+"name":"김히얼의 시간표"
+}'
+```
+##### 응답
+```json
+{
+  "status": "CREATED",
+  "msg": "Schedule Created",
+  "object": null,
+  "success": true
+}
+```
+### 2. 시간표 조회
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| GET         | `/api/v1/schedule/getSchedule`           | 
+
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+##### 쿼리 파라미터
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| name | String         | 조회할 시간표 이름    | O      |
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Schedule | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음           | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+
+#### Schedule
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| id         | Integer           | 시간표 ID                | O         |
+| scheduleElements         | ScheduleElement[]           | 시간표에 포함되어 있는 스케줄                | O         |
+| name    | String | 시간표 이름           | O    |
+| userId         | String           | 생성한 유저 ID                | X         |
+
+#### ScheduleElement
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| id         | Integer           | 스케줄 ID                | O         |
+| scheduleId         | Integer           | 해당 스케줄을 포함하는 시간표 ID                | O         |
+| name    | String | 스케줄 이름           | O    |
+| location         | String           | 스케줄 진행 장소                | O         |
+| dayOfWeek         | String          | 스케줄 진행 요일              | O         |
+| color         | String           | 스케줄을 표시할 UI의 색상                | O         |
+| startTime    | String | 스케줄 시작 시간           | O    |
+| endTime         | String           | 스케줄 종료 시간                | O         |
+
+#### - 예제
+##### 요청
+```bash
+curl -X 'GET' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/schedule/getSchedule?name=%EA%B9%80%ED%9E%88%EC%96%BC' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTg3NzEzM30.7mekmYlkvjQmd6mxh7YnnsbXfDdcYwU4Fr-laMLdy3I'
+```
+##### 응답
+```json
+{
+  "status": "OK",
+  "msg": "Schedule retrieved successfully",
+  "object": {
+    "id": 1,
+    "scheduleElements": [
+      {
+        "id": 11,
+        "scheduleId": 1,
+        "name": "비판적사고와 토론",
+        "location": "산학219",
+        "dayOfWeek": "MON",
+        "color": "#FFD6D6",
+        "startTime": "2024-08-24T12:00:00.000+00:00",
+        "endTime": "2024-08-24T15:00:00.000+00:00"
+      },
+      {
+        "id": 12,
+        "scheduleId": 1,
+        "name": "컴퓨팅적사고",
+        "location": "산학320",
+        "dayOfWeek": "TUE",
+        "color": "#FFF3D6",
+        "startTime": "2024-08-24T11:00:00.000+00:00",
+        "endTime": "2024-08-24T13:00:00.000+00:00"
+      },
+      {
+        "id": 14,
+        "scheduleId": 1,
+        "name": "경제학원론",
+        "location": "인문106",
+        "dayOfWeek": "WED",
+        "color": "#D6FFDA",
+        "startTime": "2024-08-24T11:00:00.000+00:00",
+        "endTime": "2024-08-24T13:00:00.000+00:00"
+      },
+      {
+        "id": 15,
+        "scheduleId": 1,
+        "name": "서울의 역사와 문화",
+        "location": "산학307",
+        "dayOfWeek": "WED",
+        "color": "#D6DFFF",
+        "startTime": "2024-08-24T13:30:00.000+00:00",
+        "endTime": "2024-08-24T15:00:00.000+00:00"
+      },
+      {
+        "id": 16,
+        "scheduleId": 1,
+        "name": "기초통계학",
+        "location": "인문305",
+        "dayOfWeek": "THU",
+        "color": "#D6F8FF",
+        "startTime": "2024-08-24T13:30:00.000+00:00",
+        "endTime": "2024-08-24T16:30:00.000+00:00"
+      },
+      {
+        "id": 17,
+        "scheduleId": 1,
+        "name": "기업과 사회",
+        "location": "상허109",
+        "dayOfWeek": "FRI",
+        "color": "#EAD6FF",
+        "startTime": "2024-08-24T12:00:00.000+00:00",
+        "endTime": "2024-08-24T15:00:00.000+00:00"
+      },
+      {
+        "id": 33,
+        "scheduleId": 1,
+        "name": "경제학세미나",
+        "location": "경영관 세미나실",
+        "dayOfWeek": "FRI",
+        "color": null,
+        "startTime": "2023-06-16T13:00:00.000+00:00",
+        "endTime": "2023-06-16T16:00:00.000+00:00"
+      }
+    ],
+    "name": "김히얼",
+    "userId": null
+  },
+  "success": true
+}
+```
+### 3. 시간표 삭제
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| POST         | `/api/v1/schedule/deleteSchedule`           | 
+
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+##### 본문
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| name | String         | 삭제할 시간표 이름    | O      |
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Object | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음           | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+
+#### - 예제
+##### 요청
+```bash
+curl -X 'DELETE' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/schedule/deleteSchedule' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTg3NzEzM30.7mekmYlkvjQmd6mxh7YnnsbXfDdcYwU4Fr-laMLdy3I' \
+  -H 'Content-Type: application/json' \
+  -d '{
+"name":"김히얼의 시간표"
+}'
+```
+##### 응답
+```json
+{
+  "status": "OK",
+  "msg": "Schedule Deleted",
+  "object": null,
+  "success": true
+}
+```
 
