@@ -635,7 +635,7 @@ curl -X 'DELETE' \
 }
 ``` 
 ## Lecture API - Problem
-### 2. 문제 추가
+### 1. 문제 추가
 #### - 기본정보
 | HTTP Method | Endpoint           |
 |-------------|--------------------|
@@ -720,6 +720,121 @@ curl -X 'POST' \
   "success": true
 }
 ``` 
+### 2. 문제 조회
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| GET         | `/api/v1/lecture/getProblem`           | 
+
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+##### 쿼리 파라미터
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| lectureId | String         | 문제를 조회할 강의 ID    | O      |
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Problem[] | 문제 정보를 가짐. 빈 리스트일 수 있음                | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+
+##### Problem
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| id | String         | 문제 ID      | O      |
+| type | String         | 문제의 유형    | O      |
+| direction | String         | 문제 내용      | O      |
+| answer | String         | 문제의 답      | O      |
+| options | String[]         | 문제의 선지    | O      |
+
+#### - 예제
+##### 요청
+```bash
+curl -X 'GET' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/lecture/getProblem?lectureId=6694b81c95105f1845ebf05a' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTc3NTg1Nn0.GpyInbVf4nmIzm45mspSv6bsN1hw8Cl0Zut3nOEi-0k'
+```
+##### 응답
+```json
+{
+  "status": "OK",
+  "msg": "LectureModel",
+  "object": [
+    {
+      "id": "678c9ead-60ac-479d-a933-096671f684ff",
+      "type": "OXChoice",
+      "direction": "기회비용은 선택에 따른 명시적 비용만을 고려한다.",
+      "options": null,
+      "answer": "X"
+    }
+  ],
+  "success": true
+}
+```
+
+### 3. 문제 업데이트
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| PUT        | `/api/v1/lecture/updateProblem`           | 
+
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| lecuterId | String    | 타겟 강의 ID   | O     |
+| problem | Problem    | 변경할 문제   | X      |
+
+##### Problem
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| id | String         | 타겟 문제 ID      | O     |
+| type | String         | 변경할 문제의 유형    | O      |
+| direction | String         | 변경할 문제 내용      | O      |
+| answer | String         | 변경할 문제의 답      | O      |
+| options | String[]         | 변경할 문제의 선지    | X      |
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Problem[]| 문제 정보 리스트를 가짐             | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+
+##### Problem
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| id | String         | 문제 ID      | O      |
+| type | String         | 문제의 유형    | O      |
+| direction | String         | 문제 내용      | O      |
+| answer | String         | 문제의 답      | O      |
+| options | String[]         | 문제의 선지    | O      |
+
+#### - 예제
+##### 요청
+```bash
+
+```
+##### 응답
+```json
+
+``` 
 ### 4. 문제 삭제
 #### - 기본정보
 | HTTP Method | Endpoint           |
@@ -791,69 +906,8 @@ curl -X 'DELETE' \
   "success": true
 }
 ``` 
-
-### 8. 문제 조회
-#### - 기본정보
-| HTTP Method | Endpoint           |
-|-------------|--------------------|
-| GET         | `/api/v1/lecture/getProblem`           | 
-
-#### - 요청
-##### 헤더
-| 이름     | 설명                | 필수  |
-|--------|---------------------|-------|
-| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
-
-##### 쿼리 파라미터
-| 이름   | 타입             | 설명                | 필수  |
-|--------|------------------|---------------------|-------|
-| lectureId | String         | 문제를 조회할 강의 ID    | O      |
-
-#### - 응답
-##### 본문
-| 이름 | 타입           | 설명                     | 필수         |
-|-------------|--------------------|---------------------------------|----------|
-| status         | String           | Http 상태 메시지                | O         |
-| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
-| obj    | Problem[] | 문제 정보를 가짐. 빈 리스트일 수 있음                | O    |
-| success         | Boolean           | 요청 성공 여부                | O         |
-
-##### Problem
-| 이름   | 타입             | 설명                | 필수  |
-|--------|------------------|---------------------|-------|
-| id | String         | 문제 ID      | O      |
-| type | String         | 문제의 유형    | O      |
-| direction | String         | 문제 내용      | O      |
-| answer | String         | 문제의 답      | O      |
-| options | String[]         | 문제의 선지    | O      |
-
-#### - 예제
-##### 요청
-```bash
-curl -X 'GET' \
-  'https://www.hearus-spring-be.shop:8080/api/v1/lecture/getProblem?lectureId=6694b81c95105f1845ebf05a' \
-  -H 'accept: application/hal+json' \
-  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTc3NTg1Nn0.GpyInbVf4nmIzm45mspSv6bsN1hw8Cl0Zut3nOEi-0k'
-```
-##### 응답
-```json
-{
-  "status": "OK",
-  "msg": "LectureModel",
-  "object": [
-    {
-      "id": "678c9ead-60ac-479d-a933-096671f684ff",
-      "type": "OXChoice",
-      "direction": "기회비용은 선택에 따른 명시적 비용만을 고려한다.",
-      "options": null,
-      "answer": "X"
-    }
-  ],
-  "success": true
-}
-```
-
-### 9. 스크립트 업데이트
+## Lecture API - Script
+### 1. 스크립트 업데이트
 #### - 기본정보
 | HTTP Method | Endpoint           |
 |-------------|--------------------|
@@ -943,59 +997,4 @@ curl -X 'PUT' \
 }
 ``` 
 
-
-### 11. 문제 업데이트
-#### - 기본정보
-| HTTP Method | Endpoint           |
-|-------------|--------------------|
-| PUT        | `/api/v1/lecture/updateProblem`           | 
-
-#### - 요청
-##### 헤더
-| 이름     | 설명                | 필수  |
-|--------|---------------------|-------|
-| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
-
-##### 본문
-| 이름 | 타입           | 설명                     | 필수         |
-|-------------|--------------------|---------------------------------|----------|
-| lecuterId | String    | 타겟 강의 ID   | O     |
-| problem | Problem    | 변경할 문제   | X      |
-
-##### Problem
-| 이름   | 타입             | 설명                | 필수  |
-|--------|------------------|---------------------|-------|
-| id | String         | 타겟 문제 ID      | O     |
-| type | String         | 변경할 문제의 유형    | O      |
-| direction | String         | 변경할 문제 내용      | O      |
-| answer | String         | 변경할 문제의 답      | O      |
-| options | String[]         | 변경할 문제의 선지    | X      |
-
-#### - 응답
-##### 본문
-| 이름 | 타입           | 설명                     | 필수         |
-|-------------|--------------------|---------------------------------|----------|
-| status         | String           | Http 상태 메시지                | O         |
-| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
-| obj    | Problem[]| 문제 정보 리스트를 가짐             | O    |
-| success         | Boolean           | 요청 성공 여부                | O         |
-
-##### Problem
-| 이름   | 타입             | 설명                | 필수  |
-|--------|------------------|---------------------|-------|
-| id | String         | 문제 ID      | O      |
-| type | String         | 문제의 유형    | O      |
-| direction | String         | 문제 내용      | O      |
-| answer | String         | 문제의 답      | O      |
-| options | String[]         | 문제의 선지    | O      |
-
-#### - 예제
-##### 요청
-```bash
-
-```
-##### 응답
-```json
-
-``` 
 
