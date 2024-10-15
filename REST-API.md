@@ -479,7 +479,7 @@ curl -X 'GET' \
   "success": true
 }
 ``` 
-### 10. 강의 업데이트
+### 5. 강의 업데이트
 #### - 기본정보
 | HTTP Method | Endpoint           |
 |-------------|--------------------|
@@ -587,7 +587,7 @@ curl -X 'PUT' \
   "success": true
 }
 ``` 
-### 3. 강의 삭제
+### 6. 강의 삭제
 #### - 기본정보
 | HTTP Method | Endpoint           |
 |-------------|--------------------|
@@ -634,6 +634,7 @@ curl -X 'DELETE' \
   "success": true
 }
 ``` 
+## Lecture API - Problem
 ### 2. 문제 추가
 #### - 기본정보
 | HTTP Method | Endpoint           |
@@ -719,8 +720,6 @@ curl -X 'POST' \
   "success": true
 }
 ``` 
-
-
 ### 4. 문제 삭제
 #### - 기본정보
 | HTTP Method | Endpoint           |
