@@ -57,7 +57,7 @@ API 요청에 따른 기본적인 응답 구조는 다음과 같습니다.
 
 각 API 엔드포인트에 대한 상세 설명을 제공합니다. Swagger/OpenAPI 문서를 기반으로 작성하면 체계적으로 관리할 수 있습니다.
 
-## Auth
+## Auth API
 ### 1. 회원가입
 #### - 기본정보
 | HTTP Method | Endpoint           |
@@ -161,7 +161,7 @@ curl -X 'POST' \
   "success": true
 }
 ```
-## Lecture
+## Lecture API - Lecture 
 ### 1. 강의 추가
 #### - 기본정보
 | HTTP Method | Endpoint           |
@@ -201,211 +201,7 @@ curl -X 'POST' \
 {
 }
 ``` 
-### 2. 문제 추가
-#### - 기본정보
-| HTTP Method | Endpoint           |
-|-------------|--------------------|
-| POST         | `/api/v1/lecture/addProblem`           | 
-
-#### - 요청
-##### 헤더
-| 이름     | 설명                | 필수  |
-|--------|---------------------|-------|
-| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
-
-##### 본문
-| 이름   | 타입             | 설명                | 필수  |
-|--------|------------------|---------------------|-------|
-| lectureId | String         | 문제를 추가할 강의의 ID    | O      |
-| problem | Problem         | 추가할 문제     | O      |
-
-##### Problem
-| 이름   | 타입             | 설명                | 필수  |
-|--------|------------------|---------------------|-------|
-| type | String         | 문제의 유형    | O      |
-| direction | String         | 문제 내용      | O      |
-| answer | String         | 문제의 답      | O      |
-| options | String[]         | 문제의 선지    | X      |
-| id | String         | 문제 ID      | X      |
-
-    -type-
-    MultipleChoice : 객관식, Option은 네개, 즉 사지선다형
-    ShrotAnswer : 단답형
-    BlanckQuestion : 빈칸 뚫기 문제
-    OXChoice : O X 문제
-
-#### - 응답
-##### 본문
-| 이름 | 타입           | 설명                     | 필수         |
-|-------------|--------------------|---------------------------------|----------|
-| status         | String           | Http 상태 메시지                | O         |
-| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
-| obj    | Problem[]  | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음                 | O    |
-| success         | Boolean           | 요청 성공 여부                | O         |
-
-##### Problem
-| 이름 | 타입           | 설명                     | 필수         |
-|-------------|--------------------|---------------------------------|----------|
-| id         | String           | 추가된 문제의 ID                | O         |
-| type         | String           | 추가된 문제의 타입      | O         |
-| direction    | String  | 추가된 문제의 내용          | O    |
-| option         | String           | 추가된 문제의 옵션                | O        |
-| answer         | String           | 추가된 문제의 정답                | O         |
-
-#### - 예제
-##### 요청
-```bash
-curl -X 'POST' \
-  'https://www.hearus-spring-be.shop:8080/api/v1/lecture/addProblem' \
-  -H 'accept: application/hal+json' \
-  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTc3Mzc2Nn0.ENuQLg6McYmBnso8nXC7IgM2hFAgKJwYYZfooCfgmOU' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "lectureId": "6694b81c95105f1845ebf05a",
-  "problem": {
-    "type": "OXChoice",
-    "direction": "기회비용은 선택에 따른 명시적 비용만을 고려한다.",
-    "answer": "X"
-  }
-} '
-```
-##### 응답
-```json
-{
-  "status": "OK",
-  "msg": "Problem Added",
-  "object": [
-    {
-      "id": "678c9ead-60ac-479d-a933-096671f684ff",
-      "type": "OXChoice",
-      "direction": "기회비용은 선택에 따른 명시적 비용만을 고려한다.",
-      "options": null,
-      "answer": "X"
-    }
-  ],
-  "success": true
-}
-``` 
-### 3. 강의 삭제
-#### - 기본정보
-| HTTP Method | Endpoint           |
-|-------------|--------------------|
-| DELETE         | `/api/v1/lecture/deleteLecture`           | 
-
-#### - 요청
-##### 헤더
-| 이름     | 설명                | 필수  |
-|--------|---------------------|-------|
-| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
-
-##### 본문
-| 이름   | 타입             | 설명                | 필수  |
-|--------|------------------|---------------------|-------|
-| lectureId | String         | 삭제할 강의의 ID    | O      |
-
-#### - 응답
-##### 본문
-| 이름 | 타입           | 설명                     | 필수         |
-|-------------|--------------------|---------------------------------|----------|
-| status         | String           | Http 상태 메시지                | O         |
-| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
-| obj    | Object  | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음                 | O    |
-| success         | Boolean           | 요청 성공 여부                | O         |
-
-#### - 예제
-##### 요청
-```bash
-curl -X 'DELETE' \
-  'https://www.hearus-spring-be.shop:8080/api/v1/lecture/deleteLecture' \
-  -H 'accept: application/hal+json' \
-  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTc3NTg1Nn0.GpyInbVf4nmIzm45mspSv6bsN1hw8Cl0Zut3nOEi-0k' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "lectureId": "66aa36b14771e246390c5b95"
-}'
-```
-##### 응답
-```json
-{
-  "status": "OK",
-  "msg": "Lecture Deleted successfully",
-  "object": null,
-  "success": true
-}
-``` 
-
-### 4. 문제 삭제
-#### - 기본정보
-| HTTP Method | Endpoint           |
-|-------------|--------------------|
-| DELETE         | `/api/v1/lecture/deleteProblem`           | 
-
-#### - 요청
-##### 헤더
-| 이름     | 설명                | 필수  |
-|--------|---------------------|-------|
-| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
-
-##### 본문
-| 이름   | 타입             | 설명                | 필수  |
-|--------|------------------|---------------------|-------|
-| lectureId | String         | 삭제할 문제가 포함된 강의의 ID    | O      |
-| problemId| String         | 삭제할 문제의 ID    | O      |
-
-#### - 응답
-##### 본문
-| 이름 | 타입           | 설명                     | 필수         |
-|-------------|--------------------|---------------------------------|----------|
-| status         | String           | Http 상태 메시지                | O         |
-| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
-| obj    | Problem[] | 삭제 후 남은 Problem들을 가짐.           | O    |
-| success         | Boolean           | 요청 성공 여부                | O         |
-##### Problem
-| 이름 | 타입           | 설명                     | 필수         |
-|-------------|--------------------|---------------------------------|----------|
-| id         | String           | 문제의 ID                | O         |
-| type         | String           | 문제의 타입      | O         |
-| direction    | String  | 문제의 내용          | O    |
-| option         | String           | 문제의 옵션                | O        |
-| answer         | String           | 문제의 정답                | O         |
-#### - 예제
-##### 요청
-```bash
-curl -X 'DELETE' \
-  'https://www.hearus-spring-be.shop:8080/api/v1/lecture/deleteProblem' \
-  -H 'accept: application/hal+json' \
-  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTc3NTg1Nn0.GpyInbVf4nmIzm45mspSv6bsN1hw8Cl0Zut3nOEi-0k' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "lectureId": "6694b81c95105f1845ebf05a",
-  "problemId": "678c9ead-60ac-479d-a933-096671f684ff"
-}'
-```
-##### 응답
-```json
-{
-  "status": "OK",
-  "msg": "Lecture Updated",
-  "object": [
-    {
-      "id": "74dcb2b4-7d9d-452c-8ac9-64f3fc8b1a28",
-      "type": "OXChoice",
-      "direction": "기회비용은 선택에 따른 명시적 비용만을 고려한다.",
-      "options": [],
-      "answer": "X"
-    },
-    {
-      "id": "3c1ff98e-4f4c-4877-8a41-d1e4807ecaf1",
-      "type": "OXChoice",
-      "direction": "기회비용은 선택에 따른 명시적 비용만을 고려한다.",
-      "options": [],
-      "answer": "X"
-    }
-  ],
-  "success": true
-}
-``` 
-### 5. 모든 강의 조회
+### 2. 모든 강의 조회
 #### - 기본정보
 | HTTP Method | Endpoint           |
 |-------------|--------------------|
@@ -508,7 +304,7 @@ curl -X 'GET' \
 }
 ``` 
 
-### 6. 강의 조회
+### 3. 강의 조회
 #### - 기본정보
 | HTTP Method | Endpoint           |
 |-------------|--------------------|
@@ -601,7 +397,7 @@ curl -X 'GET' \
 }
 ``` 
 
-### 7. 스케줄 정보를 이용하여 강의 조회
+### 4. 스케줄 정보를 이용하여 강의 조회
 #### - 기본정보
 | HTTP Method | Endpoint           |
 |-------------|--------------------|
@@ -678,6 +474,319 @@ curl -X 'GET' \
       "lectureDate": "2024-10-09T15:12:26.000+00:00",
       "createdAt": "2024-10-09T06:12:27.589+00:00",
       "problems": null
+    }
+  ],
+  "success": true
+}
+``` 
+### 10. 강의 업데이트
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| PUT        | `/api/v1/lecture/updateLecture`           | 
+
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| id | String    | 타겟 강의 ID   | O     |
+| name | String         | 변경할 강의 이름    | O      |
+| processedScript    | String[]    | 변경할 녹음된 강의 스크립트   | O      |
+| scheduleElementId   | String         | 변경할 연관된 ScheduleElement의 ID     | O      |
+| lectureDate | Date    | 변경할 강의 날짜    | O      |
+| createdAt | Date    | 변경할 생성된 날짜    | O      |
+| problems | Problem[]    | 변경할 강의와 관련된 문제들. Null 일 수 있음.    | O      |
+
+##### Problem
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| id | String         | 문제 ID      | O      |
+| type | String         | 문제의 유형    | O      |
+| direction | String         | 문제 내용      | O      |
+| answer | String         | 문제의 답      | O      |
+| options | String[]         | 문제의 선지    | O      |
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Lecture | 강의 정보를 가짐. Null 일 수 있음                | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+
+##### Lecture
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| id | String    | 강의 ID   | O     |
+| name | String         | 변경된 강의 이름    | O      |
+| processedScript    | String[]    | 변경된 녹음된 강의 스크립트   | O      |
+| scheduleElementId   | String         | 변경된 연관된 ScheduleElement의 ID     | O      |
+| lectureDate | Date    | 변경된 강의 날짜    | O      |
+| createdAt | Date    | 변경된 생성된 날짜    | O      |
+| problems | Problem[]    | 변경된 강의와 관련된 문제들. Null 일 수 있음.    | O      |
+
+##### Problem
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| id | String         | 문제 ID      | O      |
+| type | String         | 문제의 유형    | O      |
+| direction | String         | 문제 내용      | O      |
+| answer | String         | 문제의 답      | O      |
+| options | String[]         | 문제의 선지    | O      |
+
+#### - 예제
+##### 요청
+```bash
+curl -X 'PUT' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/lecture/updateLecture' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTc3NTg1Nn0.GpyInbVf4nmIzm45mspSv6bsN1hw8Cl0Zut3nOEi-0k' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "id": "6706799ddcd9ed61857069dc",
+    "name": "경제학원론_2023-07-01",
+    "processedScript": [
+        "경제학은 우리 주변의 다양한 경제 현상을 이해하고 분석하는 데 도움이 되는 중요한 학문입니다",
+        "특히, 최근에는 경제적 불평등, 기후 변화, 글로벌 경제 위기 등 다양한 경제 문제들이 우리 사회에 큰 영향을 미치고 있습니다.",
+        "경제학은 희소한 자원이라는 제약 조건 하에서 인간의 욕구를 충족시키기 위한 선택과 행동을 연구하는 사회과학입니다.",
+        "긍정적 분석은 경제 현상이 어떻게 작동하는지를 설명하는 데 초점을 맞춥니다. 경제 모델, 통계 분석, 실험 등 다양한 방법을 사용하여 경제 현상을 객관적으로 분석합니다.",
+        "규범적 분석은 경제 현상이 어떻게 작동해야 하는지에 대한 판단을 내리는 데 초점을 맞춥니다. 경제 정책, 윤리적 고려, 가치 판단 등을 통해 경제 현상에 대한 바람직한 방향을 제시합니다."
+    ],
+    "scheduleElementId": "2",
+    "lectureDate": "2023-07-01T11:30:00.000+00:00",
+    "createdAt": "2024-06-30T09:20:31.376+00:00",
+    "problems": []
+}'
+```
+##### 응답
+```json
+{
+  "status": "OK",
+  "msg": "Lecture Updated",
+  "object": {
+    "id": "6706799ddcd9ed61857069dc",
+    "name": "경제학원론_2023-07-01",
+    "processedScript": [
+      "경제학은 우리 주변의 다양한 경제 현상을 이해하고 분석하는 데 도움이 되는 중요한 학문입니다",
+      "특히, 최근에는 경제적 불평등, 기후 변화, 글로벌 경제 위기 등 다양한 경제 문제들이 우리 사회에 큰 영향을 미치고 있습니다.",
+      "경제학은 희소한 자원이라는 제약 조건 하에서 인간의 욕구를 충족시키기 위한 선택과 행동을 연구하는 사회과학입니다.",
+      "긍정적 분석은 경제 현상이 어떻게 작동하는지를 설명하는 데 초점을 맞춥니다. 경제 모델, 통계 분석, 실험 등 다양한 방법을 사용하여 경제 현상을 객관적으로 분석합니다.",
+      "규범적 분석은 경제 현상이 어떻게 작동해야 하는지에 대한 판단을 내리는 데 초점을 맞춥니다. 경제 정책, 윤리적 고려, 가치 판단 등을 통해 경제 현상에 대한 바람직한 방향을 제시합니다."
+    ],
+    "scheduleElementId": "2",
+    "lectureDate": "2023-07-01T11:30:00.000+00:00",
+    "createdAt": "2024-06-30T09:20:31.376+00:00",
+    "problems": []
+  },
+  "success": true
+}
+``` 
+### 3. 강의 삭제
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| DELETE         | `/api/v1/lecture/deleteLecture`           | 
+
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+##### 본문
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| lectureId | String         | 삭제할 강의의 ID    | O      |
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Object  | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음                 | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+
+#### - 예제
+##### 요청
+```bash
+curl -X 'DELETE' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/lecture/deleteLecture' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTc3NTg1Nn0.GpyInbVf4nmIzm45mspSv6bsN1hw8Cl0Zut3nOEi-0k' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "lectureId": "66aa36b14771e246390c5b95"
+}'
+```
+##### 응답
+```json
+{
+  "status": "OK",
+  "msg": "Lecture Deleted successfully",
+  "object": null,
+  "success": true
+}
+``` 
+### 2. 문제 추가
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| POST         | `/api/v1/lecture/addProblem`           | 
+
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+##### 본문
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| lectureId | String         | 문제를 추가할 강의의 ID    | O      |
+| problem | Problem         | 추가할 문제     | O      |
+
+##### Problem
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| type | String         | 문제의 유형    | O      |
+| direction | String         | 문제 내용      | O      |
+| answer | String         | 문제의 답      | O      |
+| options | String[]         | 문제의 선지    | X      |
+| id | String         | 문제 ID      | X      |
+
+    -type-
+    MultipleChoice : 객관식, Option은 네개, 즉 사지선다형
+    ShrotAnswer : 단답형
+    BlanckQuestion : 빈칸 뚫기 문제
+    OXChoice : O X 문제
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Problem[]  | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음                 | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+
+##### Problem
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| id         | String           | 추가된 문제의 ID                | O         |
+| type         | String           | 추가된 문제의 타입      | O         |
+| direction    | String  | 추가된 문제의 내용          | O    |
+| option         | String           | 추가된 문제의 옵션                | O        |
+| answer         | String           | 추가된 문제의 정답                | O         |
+
+#### - 예제
+##### 요청
+```bash
+curl -X 'POST' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/lecture/addProblem' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTc3Mzc2Nn0.ENuQLg6McYmBnso8nXC7IgM2hFAgKJwYYZfooCfgmOU' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "lectureId": "6694b81c95105f1845ebf05a",
+  "problem": {
+    "type": "OXChoice",
+    "direction": "기회비용은 선택에 따른 명시적 비용만을 고려한다.",
+    "answer": "X"
+  }
+} '
+```
+##### 응답
+```json
+{
+  "status": "OK",
+  "msg": "Problem Added",
+  "object": [
+    {
+      "id": "678c9ead-60ac-479d-a933-096671f684ff",
+      "type": "OXChoice",
+      "direction": "기회비용은 선택에 따른 명시적 비용만을 고려한다.",
+      "options": null,
+      "answer": "X"
+    }
+  ],
+  "success": true
+}
+``` 
+
+
+### 4. 문제 삭제
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| DELETE         | `/api/v1/lecture/deleteProblem`           | 
+
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+##### 본문
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| lectureId | String         | 삭제할 문제가 포함된 강의의 ID    | O      |
+| problemId| String         | 삭제할 문제의 ID    | O      |
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Problem[] | 삭제 후 남은 Problem들을 가짐.           | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+##### Problem
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| id         | String           | 문제의 ID                | O         |
+| type         | String           | 문제의 타입      | O         |
+| direction    | String  | 문제의 내용          | O    |
+| option         | String           | 문제의 옵션                | O        |
+| answer         | String           | 문제의 정답                | O         |
+#### - 예제
+##### 요청
+```bash
+curl -X 'DELETE' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/lecture/deleteProblem' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTc3NTg1Nn0.GpyInbVf4nmIzm45mspSv6bsN1hw8Cl0Zut3nOEi-0k' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "lectureId": "6694b81c95105f1845ebf05a",
+  "problemId": "678c9ead-60ac-479d-a933-096671f684ff"
+}'
+```
+##### 응답
+```json
+{
+  "status": "OK",
+  "msg": "Lecture Updated",
+  "object": [
+    {
+      "id": "74dcb2b4-7d9d-452c-8ac9-64f3fc8b1a28",
+      "type": "OXChoice",
+      "direction": "기회비용은 선택에 따른 명시적 비용만을 고려한다.",
+      "options": [],
+      "answer": "X"
+    },
+    {
+      "id": "3c1ff98e-4f4c-4877-8a41-d1e4807ecaf1",
+      "type": "OXChoice",
+      "direction": "기회비용은 선택에 따른 명시적 비용만을 고려한다.",
+      "options": [],
+      "answer": "X"
     }
   ],
   "success": true
@@ -834,114 +943,7 @@ curl -X 'PUT' \
   "success": true
 }
 ``` 
-### 10. 강의 업데이트
-#### - 기본정보
-| HTTP Method | Endpoint           |
-|-------------|--------------------|
-| PUT        | `/api/v1/lecture/updateLecture`           | 
 
-#### - 요청
-##### 헤더
-| 이름     | 설명                | 필수  |
-|--------|---------------------|-------|
-| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
-
-##### 본문
-| 이름 | 타입           | 설명                     | 필수         |
-|-------------|--------------------|---------------------------------|----------|
-| id | String    | 타겟 강의 ID   | O     |
-| name | String         | 변경할 강의 이름    | O      |
-| processedScript    | String[]    | 변경할 녹음된 강의 스크립트   | O      |
-| scheduleElementId   | String         | 변경할 연관된 ScheduleElement의 ID     | O      |
-| lectureDate | Date    | 변경할 강의 날짜    | O      |
-| createdAt | Date    | 변경할 생성된 날짜    | O      |
-| problems | Problem[]    | 변경할 강의와 관련된 문제들. Null 일 수 있음.    | O      |
-
-##### Problem
-| 이름   | 타입             | 설명                | 필수  |
-|--------|------------------|---------------------|-------|
-| id | String         | 문제 ID      | O      |
-| type | String         | 문제의 유형    | O      |
-| direction | String         | 문제 내용      | O      |
-| answer | String         | 문제의 답      | O      |
-| options | String[]         | 문제의 선지    | O      |
-
-#### - 응답
-##### 본문
-| 이름 | 타입           | 설명                     | 필수         |
-|-------------|--------------------|---------------------------------|----------|
-| status         | String           | Http 상태 메시지                | O         |
-| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
-| obj    | Lecture | 강의 정보를 가짐. Null 일 수 있음                | O    |
-| success         | Boolean           | 요청 성공 여부                | O         |
-
-##### Lecture
-| 이름 | 타입           | 설명                     | 필수         |
-|-------------|--------------------|---------------------------------|----------|
-| id | String    | 강의 ID   | O     |
-| name | String         | 변경된 강의 이름    | O      |
-| processedScript    | String[]    | 변경된 녹음된 강의 스크립트   | O      |
-| scheduleElementId   | String         | 변경된 연관된 ScheduleElement의 ID     | O      |
-| lectureDate | Date    | 변경된 강의 날짜    | O      |
-| createdAt | Date    | 변경된 생성된 날짜    | O      |
-| problems | Problem[]    | 변경된 강의와 관련된 문제들. Null 일 수 있음.    | O      |
-
-##### Problem
-| 이름   | 타입             | 설명                | 필수  |
-|--------|------------------|---------------------|-------|
-| id | String         | 문제 ID      | O      |
-| type | String         | 문제의 유형    | O      |
-| direction | String         | 문제 내용      | O      |
-| answer | String         | 문제의 답      | O      |
-| options | String[]         | 문제의 선지    | O      |
-
-#### - 예제
-##### 요청
-```bash
-curl -X 'PUT' \
-  'https://www.hearus-spring-be.shop:8080/api/v1/lecture/updateLecture' \
-  -H 'accept: application/hal+json' \
-  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTc3NTg1Nn0.GpyInbVf4nmIzm45mspSv6bsN1hw8Cl0Zut3nOEi-0k' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "id": "6706799ddcd9ed61857069dc",
-    "name": "경제학원론_2023-07-01",
-    "processedScript": [
-        "경제학은 우리 주변의 다양한 경제 현상을 이해하고 분석하는 데 도움이 되는 중요한 학문입니다",
-        "특히, 최근에는 경제적 불평등, 기후 변화, 글로벌 경제 위기 등 다양한 경제 문제들이 우리 사회에 큰 영향을 미치고 있습니다.",
-        "경제학은 희소한 자원이라는 제약 조건 하에서 인간의 욕구를 충족시키기 위한 선택과 행동을 연구하는 사회과학입니다.",
-        "긍정적 분석은 경제 현상이 어떻게 작동하는지를 설명하는 데 초점을 맞춥니다. 경제 모델, 통계 분석, 실험 등 다양한 방법을 사용하여 경제 현상을 객관적으로 분석합니다.",
-        "규범적 분석은 경제 현상이 어떻게 작동해야 하는지에 대한 판단을 내리는 데 초점을 맞춥니다. 경제 정책, 윤리적 고려, 가치 판단 등을 통해 경제 현상에 대한 바람직한 방향을 제시합니다."
-    ],
-    "scheduleElementId": "2",
-    "lectureDate": "2023-07-01T11:30:00.000+00:00",
-    "createdAt": "2024-06-30T09:20:31.376+00:00",
-    "problems": []
-}'
-```
-##### 응답
-```json
-{
-  "status": "OK",
-  "msg": "Lecture Updated",
-  "object": {
-    "id": "6706799ddcd9ed61857069dc",
-    "name": "경제학원론_2023-07-01",
-    "processedScript": [
-      "경제학은 우리 주변의 다양한 경제 현상을 이해하고 분석하는 데 도움이 되는 중요한 학문입니다",
-      "특히, 최근에는 경제적 불평등, 기후 변화, 글로벌 경제 위기 등 다양한 경제 문제들이 우리 사회에 큰 영향을 미치고 있습니다.",
-      "경제학은 희소한 자원이라는 제약 조건 하에서 인간의 욕구를 충족시키기 위한 선택과 행동을 연구하는 사회과학입니다.",
-      "긍정적 분석은 경제 현상이 어떻게 작동하는지를 설명하는 데 초점을 맞춥니다. 경제 모델, 통계 분석, 실험 등 다양한 방법을 사용하여 경제 현상을 객관적으로 분석합니다.",
-      "규범적 분석은 경제 현상이 어떻게 작동해야 하는지에 대한 판단을 내리는 데 초점을 맞춥니다. 경제 정책, 윤리적 고려, 가치 판단 등을 통해 경제 현상에 대한 바람직한 방향을 제시합니다."
-    ],
-    "scheduleElementId": "2",
-    "lectureDate": "2023-07-01T11:30:00.000+00:00",
-    "createdAt": "2024-06-30T09:20:31.376+00:00",
-    "problems": []
-  },
-  "success": true
-}
-``` 
 
 ### 11. 문제 업데이트
 #### - 기본정보
