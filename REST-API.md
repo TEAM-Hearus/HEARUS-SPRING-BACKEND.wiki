@@ -1230,4 +1230,69 @@ curl -X 'DELETE' \
   "success": true
 }
 ```
+##  Schedule API - ScheduleElement
+### 1. 스케줄 생성
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| POST         | `/api/v1/schedule/addElement           | 
 
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+##### 본문
+| 이름   | 타입             | 설명                | 필수  |
+|------|------------------|---------------------|-------|
+| scheduleDTO | ScheduleDTO         | 생성할 스케줄을 포함할 시간표 정보    | O      |
+| scheduleElementDTO | ScheduleElement         | 생성할 스케줄 정보    | O      |
+#### ScheduleDTO
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| name         | String           | 생성할 스케줄을 포함할 시간표 이름                | O         |
+
+
+#### ScheduleElement
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| id         | Integer           | 스케줄 ID                | X         |
+| scheduleId         | Integer           | 해당 스케줄을 포함하는 시간표 ID                | O         |
+| name    | String | 스케줄 이름           | O    |
+| location         | String           | 스케줄 진행 장소                | O         |
+| dayOfWeek         | String          | 스케줄 진행 요일              | O         |
+| color         | String           | 스케줄을 표시할 UI의 색상                | O         |
+| startTime    | String | 스케줄 시작 시간           | O    |
+| endTime         | String           | 스케줄 종료 시간                | O         |
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Object | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음           | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+
+#### - 예제
+##### 요청
+```bash
+curl -X 'POST' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/schedule/addSchedule' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTg3NzEzM30.7mekmYlkvjQmd6mxh7YnnsbXfDdcYwU4Fr-laMLdy3I' \
+  -H 'Content-Type: application/json' \
+  -d '{
+"name":"김히얼의 시간표"
+}'
+```
+##### 응답
+```json
+{
+  "status": "CREATED",
+  "msg": "Schedule Created",
+  "object": null,
+  "success": true
+}
+```
