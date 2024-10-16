@@ -161,6 +161,191 @@ curl -X 'POST' \
   "success": true
 }
 ```
+##  User API
+### 1. 현재 로그인한 유저 정보 조회
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| GET         | `/api/v1/user/present-user`           | 
+
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | User | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음           | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+#### User
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| userId         | String           | 사용자 ID                | O         |
+| userName         | String           | 사용자 이름                | O         |
+| userEmail    | String | 사용자 이메일           | O    |
+| userPassword         | String           | 빈 문자열 반환                | O         |
+| userRole         | String           | 사용자 Role                | O         |
+| userIsOAuth         | Boolean           | OAuth 로그인 여부                | O         |
+| userOAuthType    | String | OAuth Third-Party 이름           | O    |
+| userSchool         | String           | 사용자 학교                | O         |
+| userMajor         | String           | 사용자 전공                | O         |
+| userGrade    | String | 사용자 학년           | O    |
+| userSavedLectures         | String[]           | 사용자가 저장한 강의 ID 리스트                | O         |
+| userSchedule    | String[] | 사용자가 저장한 시간표 ID 리스트           | O    |
+| userUsePurpose         | String           | 사용자 이용 목적                | O         |
+
+
+
+#### - 예제
+##### 요청
+```bash
+curl -X 'GET' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/user/present-user' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTkyNzIzMH0.iBwrCcMA4kA1HUM87eB_jJeZNsvxeqNSzxvXPY8EtmY'
+```
+##### 응답
+```json
+{
+  "status": "OK",
+  "msg": "Success Search User",
+  "object": {
+    "userId": "74b63644-9507-4b64-9670-ae5d0ea8dc31",
+    "userName": "김히얼",
+    "userEmail": "hearus@naver.com",
+    "userPassword": "",
+    "userRole": "USER",
+    "userIsOAuth": false,
+    "userOAuthType": null,
+    "userSchool": "건국대학교",
+    "userMajor": "경제학과",
+    "userGrade": "3",
+    "userSavedLectures": [
+      "6694b81c95105f1845ebf05a",
+      "6694b82695105f1845ebf05b",
+      "6694b82e95105f1845ebf05c",
+      "6694b83495105f1845ebf05d",
+      "6694b83c95105f1845ebf05e",
+      "66aa36b94771e246390c5b96",
+      "66fe5620fa14c6267fac4917",
+      "66fe5f58493e974a73d6aa30",
+      "66fe620d493e974a73d6aa34",
+      "66fe807ae88f3b486857b245",
+      "66fe8a9a6f5c5d29e7d9daea",
+      "66fe8c7c6f5c5d29e7d9daeb",
+      "66fe8ed36f5c5d29e7d9daec",
+      "66ff7e38ba956a6047381f05",
+      "66ff9dd4ba956a6047381f06",
+      "67049ef5ba956a6047381f09",
+      "6704e586ba956a6047381f0a",
+      "670528813c434b411544212c",
+      "670529f63c434b411544212d",
+      "67061ecbdcd9ed61857069c0",
+      "67062d80dcd9ed61857069c1",
+      "67062e0edcd9ed61857069c2",
+      "67063accdcd9ed61857069c3",
+      "67063f1bdcd9ed61857069c4",
+      "67064023dcd9ed61857069c5",
+      "670640d5dcd9ed61857069c6",
+      "67064102dcd9ed61857069c7",
+      "670641fcdcd9ed61857069c8",
+      "67064662dcd9ed61857069c9",
+      "6706492edcd9ed61857069ca",
+      "67065f6ddcd9ed61857069cb",
+      "67065feddcd9ed61857069cc",
+      "67066059dcd9ed61857069cd",
+      "670665a3dcd9ed61857069ce",
+      "6706662ddcd9ed61857069cf",
+      "670666e9dcd9ed61857069d0",
+      "67066726dcd9ed61857069d1",
+      "67066a13dcd9ed61857069d2",
+      "6706705fdcd9ed61857069d3",
+      "670671cfdcd9ed61857069d4",
+      "67067200dcd9ed61857069d5",
+      "67067227dcd9ed61857069d6",
+      "67067258dcd9ed61857069d7",
+      "67067270dcd9ed61857069d8",
+      "67067399dcd9ed61857069d9",
+      "670673c4dcd9ed61857069da",
+      "67067982dcd9ed61857069db",
+      "6706799ddcd9ed61857069dc",
+      "67067fbbdcd9ed61857069dd"
+    ],
+    "userSchedule": [
+      "1",
+      "11",
+      "14",
+      "15"
+    ],
+    "userUsePurpose": null
+  },
+  "success": true
+}
+```
+### 2. 사용자 정보 업데이트
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| PUT        | `/api/v1/schedule/updateUser`           | 
+
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| userId         | String           | 사용자 ID                | O         |
+| userName         | String           | 변경할 사용자 이름                | O         |
+| userSchool         | String           | 변경할 사용자 학교                | O         |
+| userMajor         | String           | 변경할 사용자 전공                | O         |
+| userGrade    | String | 변경할 사용자 학년           | O    |
+| userUsePurpose         | String           | 변경할 사용자 이용 목적                | O         |
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Object | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음           | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+
+#### - 예제
+##### 요청
+```bash
+curl -X 'PUT' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/user/updateUser' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTkyNzIzMH0.iBwrCcMA4kA1HUM87eB_jJeZNsvxeqNSzxvXPY8EtmY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "userId": "74b63644-9507-4b64-9670-ae5d0ea8dc31",
+    "userName": "김히얼",
+    "userSchool": "건국대학교",
+    "userMajor": "경제학과",
+    "userGrade": "3",
+    "userUsePurpose": null
+  }'
+```
+##### 응답
+```json
+{
+  "status": "OK",
+  "msg": "User updated successfully",
+  "object": null,
+  "success": true
+}
+```
+
 ## Lecture API - Lecture 
 ### 1. 강의 추가
 #### - 기본정보
