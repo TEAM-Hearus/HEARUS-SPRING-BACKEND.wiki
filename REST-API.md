@@ -1279,19 +1279,100 @@ curl -X 'DELETE' \
 ##### 요청
 ```bash
 curl -X 'POST' \
-  'https://www.hearus-spring-be.shop:8080/api/v1/schedule/addSchedule' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/schedule/addElement' \
   -H 'accept: application/hal+json' \
-  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTg3NzEzM30.7mekmYlkvjQmd6mxh7YnnsbXfDdcYwU4Fr-laMLdy3I' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTkyNzIzMH0.iBwrCcMA4kA1HUM87eB_jJeZNsvxeqNSzxvXPY8EtmY' \
   -H 'Content-Type: application/json' \
   -d '{
-"name":"김히얼의 시간표"
+  "scheduleDTO": {
+    "name": "김히얼"
+  },
+  "scheduleElementDTO": {
+	"name": "경제학세미나",
+  	"location": "경영관 세미나실",
+  	"dayOfWeek": "FRI",
+  	"startTime": "2023-06-16T13:00:00",
+  	"endTime": "2023-06-16T16:00:00"
+  }
 }'
 ```
 ##### 응답
 ```json
 {
-  "status": "CREATED",
-  "msg": "Schedule Created",
+  "status": "OK",
+  "msg": "ScheduleElement Added",
+  "object": {
+    "id": 44,
+    "scheduleId": 1,
+    "name": "경제학세미나",
+    "location": "경영관 세미나실",
+    "dayOfWeek": "FRI",
+    "color": null,
+    "startTime": "2023-06-16T13:00:00.000+00:00",
+    "endTime": "2023-06-16T16:00:00.000+00:00"
+  },
+  "success": true
+}
+```
+### 2. 스케줄 삭제
+#### - 기본정보
+| HTTP Method | Endpoint           |
+|-------------|--------------------|
+| DELETE         | `/api/v1/schedule/deleteElement           | 
+
+#### - 요청
+##### 헤더
+| 이름     | 설명                | 필수  |
+|--------|---------------------|-------|
+| Authorization | Authorization: Bearer ${ACCESS_TOKEN} 인증 방식, 액세스 토큰으로 인증 요청   | O      |
+
+##### 본문
+| 이름   | 타입             | 설명                | 필수  |
+|------|------------------|---------------------|-------|
+| scheduleDTO | ScheduleDTO         | 삭제할 스케줄을 포함할 시간표 정보    | O      |
+| scheduleElementDTO | ScheduleElement         | 삭제할 스케줄 정보    | O      |
+#### ScheduleDTO
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| name         | String           | 생성할 스케줄을 포함할 시간표 이름                | O         |
+
+
+#### ScheduleElement
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| id         | Integer           | 스케줄 ID                | O         |
+
+#### - 응답
+##### 본문
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| status         | String           | Http 상태 메시지                | O         |
+| msg         | String           | 요청 특이사항에 대한 메시지                | O         |
+| obj    | Object | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음           | O    |
+| success         | Boolean           | 요청 성공 여부                | O         |
+
+#### - 예제
+##### 요청
+```bash
+curl -X 'DELETE' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/schedule/deleteElement' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTkyNzIzMH0.iBwrCcMA4kA1HUM87eB_jJeZNsvxeqNSzxvXPY8EtmY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "scheduleDTO": {
+    "name": "김히얼"
+  },
+  "scheduleElementDTO": {
+    "id": 34
+  }
+}'
+```
+##### 응답
+```json
+{
+  "status": "OK",
+  "msg": "ScheduleElement Deleted",
   "object": null,
   "success": true
 }
