@@ -348,6 +348,7 @@ curl -X 'PUT' \
 }
 ```
 
+
 ## Lecture API - Lecture 
 ### 1. 강의 추가
 #### - 기본정보
@@ -359,13 +360,12 @@ curl -X 'PUT' \
 ##### 본문
 | 이름   | 타입             | 설명                | 필수  |
 |--------|------------------|---------------------|-------|
-| name | String         | 회원가입할 사용자 이름    | O      |
-| scheduleElementId   | String         |       | O      |
-| id | String    | 회원가입할 사용자 비밀번호 (8자 이상)   | X      |
-| processedScript    | String[]    | 녹음된 강의 스크립트   | X      |
-| lectureDate | Date    | 강의 날짜    | X      |
+| name | String         | 강의 이름    | O      |
+| processedScript    | String[]    | 녹음된 강의 스크립트   | O      |
+| lectureDate | Date    | 강의 날짜    | O     |
+| scheduleElementId   | String         | 강의와 연관된 ScheduleElement 의 ID      | X      |
 | createdAt | Date    | 생성된 날짜    | X      |
-| problems | Problem[]    | OAuth 사용 여부    | X      |
+| problems | Problem[]    | 생성된 문제    | X      |
 
 #### - 응답
 ##### 본문
@@ -373,21 +373,66 @@ curl -X 'PUT' \
 |-------------|--------------------|---------------------------------|----------|
 | status         | String           | Http 상태 메시지                | O         |
 | msg         | String           | 요청 특이사항에 대한 메시지                | O         |
-| obj    | Object   | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음                 | O    |
+| obj    | Lecture   | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음                 | O    |
 | success         | Boolean           | 요청 성공 여부                | O         |
 
+##### Lecture
+| 이름 | 타입           | 설명                     | 필수         |
+|-------------|--------------------|---------------------------------|----------|
+| id | String    | 강의 ID   | O     |
+| name | String         | 강의 이름    | O      |
+| processedScript    | String[]    | 녹음된 강의 스크립트   | O      |
+| scheduleElementId   | String         |  연관된 ScheduleElement의 ID     | O      |
+| lectureDate | Date    | 강의 날짜    | O      |
+| createdAt | Date    | 생성된 날짜    | O      |
+| problems | Problem[]    | 강의와 관련된 문제들. Null 일 수 있음.    | O      |
+
+##### Problem
+| 이름   | 타입             | 설명                | 필수  |
+|--------|------------------|---------------------|-------|
+| id | String         | 문제 ID      | O      |
+| type | String         | 문제의 유형    | O      |
+| direction | String         | 문제 내용      | O      |
+| answer | String         | 문제의 답      | O      |
+| options | String[]         | 문제의 선지    | O      |
 
 #### - 예제
 ##### 요청
 ```bash
 curl -X 'POST' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/lecture/addLecture' \
+  -H 'accept: application/hal+json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTkyNzIzMH0.iBwrCcMA4kA1HUM87eB_jJeZNsvxeqNSzxvXPY8EtmY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "name": "컴퓨터공학개론",
+  "processedScript": [
+"안녕하세요 김교수입니다"
+   
+  ],
+
+"lectureDate": "2023-07-30T11:00:00"
 }'
 ```
 ##### 응답
 ```json
 {
+  "status": "OK",
+  "msg": "Lecture added successfully",
+  "object": {
+    "id": "670fc1191c0bc5033cb8056d",
+    "name": "컴퓨터공학개론",
+    "processedScript": [
+      "안녕하세요 김교수입니다"
+    ],
+    "scheduleElementId": null,
+    "lectureDate": "2023-07-30T11:00:00.000+00:00",
+    "createdAt": "2024-10-16T13:35:21.997+00:00",
+    "problems": null
+  },
+  "success": true
 }
-``` 
+```
 ### 2. 모든 강의 조회
 #### - 기본정보
 | HTTP Method | Endpoint           |
@@ -409,16 +454,18 @@ curl -X 'POST' \
 | obj    | Lecture[] | 강의 정보를 가짐. 빈 리스트일 수 있음                | O    |
 | success         | Boolean           | 요청 성공 여부                | O         |
 
+
 ##### Lecture
 | 이름 | 타입           | 설명                     | 필수         |
 |-------------|--------------------|---------------------------------|----------|
-| id | String    | 회원가입할 사용자 비밀번호 (8자 이상)   | O     |
-| name | String         | 회원가입할 사용자 이름    | O      |
+| id | String    | 강의 ID   | O     |
+| name | String         | 강의 이름    | O      |
 | processedScript    | String[]    | 녹음된 강의 스크립트   | O      |
 | scheduleElementId   | String         |  연관된 ScheduleElement의 ID     | O      |
 | lectureDate | Date    | 강의 날짜    | O      |
 | createdAt | Date    | 생성된 날짜    | O      |
 | problems | Problem[]    | 강의와 관련된 문제들. Null 일 수 있음.    | O      |
+
 ##### Problem
 | 이름   | 타입             | 설명                | 필수  |
 |--------|------------------|---------------------|-------|
@@ -434,7 +481,7 @@ curl -X 'POST' \
 curl -X 'GET' \
   'https://www.hearus-spring-be.shop:8080/api/v1/lecture/getAllLecture' \
   -H 'accept: application/hal+json' \
-  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTc3NTg1Nn0.GpyInbVf4nmIzm45mspSv6bsN1hw8Cl0Zut3nOEi-0k'
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3NGI2MzY0NC05NTA3LTRiNjQtOTY3MC1hZTVkMGVhOGRjMzEiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcyOTkyNzIzMH0.iBwrCcMA4kA1HUM87eB_jJeZNsvxeqNSzxvXPY8EtmY'
 ```
 ##### 응답
 ```json
