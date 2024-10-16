@@ -21,6 +21,7 @@ Hearus Spring Backend 에서 사용하는 공통적인 에러 코드들을 설�
 - **400 Bad Request**: 클라이언트 요청 오류. (필수 파라미터 누락 등)
 - **401 Unauthorized**: 인증 오류. (Bearer 토큰 인증 실패, 토큰 누락 등)
 - **404 Not Found**: 리소스 미발견.
+- **409 Conflict**: 서버의 현재 상태와 클라이언트 요청이 충돌 (중복 회원 가입 등)
 - **500 Internal Server Error**: 서버 오류.
 
 ## 4. Basic Response
