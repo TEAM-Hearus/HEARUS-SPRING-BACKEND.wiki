@@ -1,5 +1,5 @@
 ## 1. Introduction
-This is the official API documentation for the Hearus project. You can view the endpoints and details on how to use the API.
+다음은 Hearus 프로젝트의 공식 API 문서입니다. 이 문서에서는 API 엔드포인트와 API 사용 방법에 대한 세부 사항을 확인할 수 있습니다.
 
 ### Base URL
 `https://www.hearus-spring-be.shop:8080`
