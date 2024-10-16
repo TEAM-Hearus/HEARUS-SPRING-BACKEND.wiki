@@ -85,19 +85,24 @@ API 요청에 따른 기본적인 응답 구조는 다음과 같습니다.
 | obj    | Object   | 요청에 대한 적절한 데이터를 가짐. 때에 따라 null을 가질 수 있음                 | O    |
 | success         | Boolean           | 요청 성공 여부                | O         |
 
+#### - 에러
+| 에러 코드  | 설명                | 
+|-------------------|-------------|
+| 400    | 필수 파라미터 누락         | 
+| 409   | 중복된 회원가입          | 
 
 #### - 예제
 ##### 요청
 ```bash
 curl -X 'POST' \
-  'http://localhost:8080/api/v1/auth/signup' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/auth/signup' \
   -H 'accept: application/hal+json' \
   -H 'Content-Type: application/json' \
   -d '{
-  "userEmail": "kan020223@naver.com",
+  "userEmail": "hear@naver.com",
   "userPassword": "testtest123@",
   "userIsOAuth": false,
-  "userName": "강찬욱"
+  "userName": "김히얼"
 }'
 ```
 ##### 응답
@@ -143,11 +148,11 @@ curl -X 'POST' \
 ##### 요청
 ```bash
 curl -X 'POST' \
-  'http://localhost:8080/api/v1/auth/login' \
+  'https://www.hearus-spring-be.shop:8080/api/v1/auth/login' \
   -H 'accept: application/hal+json' \
   -H 'Content-Type: application/json' \
   -d '{
-  "userEmail": "kan020223@naver.com",
+  "userEmail": "hear@naver.com",
   "userPassword": "testtest123@"
 }'
 ```
