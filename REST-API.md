@@ -1,9 +1,6 @@
 ## 1. Introduction
 다음은 Hearus 프로젝트의 공식 API 문서입니다. 이 문서에서는 API 엔드포인트와 API 사용 방법에 대한 세부 사항을 확인할 수 있습니다.
 
-### Base URL
-`https://www.hearus-spring-be.shop:8080`
-
 ## 2. Endpoints Overview
 
 각 엔드포인트에 대한 간단한 리스트와 설명을 제공합니다.
