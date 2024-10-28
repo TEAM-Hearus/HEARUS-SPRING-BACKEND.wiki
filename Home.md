@@ -3,6 +3,39 @@ Welcome to the HEARUS-SPRING-BACKEND wiki!
 ## API Document
 [REST API Document](https://github.com/TEAM-Hearus/HEARUS-SPRING-BACKEND/wiki/REST-API)
 
+## 프로젝트 구조
+```
+/main/java/com/hearus/hearusspring
+│
+├── common/
+│   ├── enumType/ # 프로젝트에 필요한 다양한 enumType들을 정의
+│   ├── environment/ # 환경변수 (DB, JWT) 등을 프로젝트에 import
+│   ├── exception/ # 프로젝트에서 발생하는 예외 처리 관련 Class 정의
+│   ├── ffmpeg/ # ffmpeg 라이브러리 사용을 위한 Class 정의
+│   ├── security/ # JWTProvider 등 Security 관련 클래스 정의
+│   └── CommonResponse.java # 일관된 형태로 응답을 보내기 위한 Class
+│
+├── controller/
+│   └── # API 서버를 구축하기 위한 RESTful Controller 정의
+│
+├── data/
+│   ├── dao/ # Entity, Repository를 통해 DB 작업 관련 Class 정의
+│   ├── dto/ # FE Req를 받아들이기 위한 Data Transfer Object
+│   ├── entity/ # DB와의 작업을 위한 데이터 Class 정의
+│   ├── model/ # NoSQL DB와의 작업을 위한 Model Class 정의
+│   ├── oauth/ # OAuth 구현 관련 데이터 Class 정의
+│   └── repository/ # JPA를 통해 Query를 실행하는 Class 정의
+│
+├── service/
+│   └── # Controller와 DAO Class 사이에서 작업을 수행하는 Class 정의
+│
+└── webrtcProxy/
+    ├── SocketIOCommandLineRunner.java # SocketIO 서버 구동 Class
+    ├── SockerIOConfig.java # SocketIO 서버와 관련된 설정을 정의하는 Class
+    ├── WebRTCProxy.java # WebRTC 형태를 차용하여 실시간 연결을 중재
+    └── WebSocketUtil.java # WebSocket 관련 설정을 정의하는 Class
+```
+
 ## Entitiy-Relationship-Diagram
 ![image](https://github.com/user-attachments/assets/9f5b7d43-2c31-444d-bd72-578293aa8edc)
 
