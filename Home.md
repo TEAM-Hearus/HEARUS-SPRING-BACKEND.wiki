@@ -3,6 +3,9 @@ Welcome to the HEARUS-SPRING-BACKEND wiki!
 ## API Document
 [REST API Document](https://github.com/TEAM-Hearus/HEARUS-SPRING-BACKEND/wiki/REST-API)
 
+## Entitiy-Relationship-Diagram
+![image](https://github.com/user-attachments/assets/9f5b7d43-2c31-444d-bd72-578293aa8edc)
+
 ## 시작하기
 ### 필수 요구사항
 - Java OpenJDK 21.0.2
